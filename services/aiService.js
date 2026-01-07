@@ -6,7 +6,7 @@ if (!process.env.GEMINI_API_KEY) {
     throw new Error("GEMINI_API_KEY missing in environment");
 }
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
 
 async function analyzeText(text) {
     if (!process.env.GEMINI_API_KEY) {
@@ -33,7 +33,7 @@ async function analyzeText(text) {
         const response = await result.response;
         let textResponse = response.text();
 
-       
+
         const jsonMatch = textResponse.match(/\{[\s\S]*\}/);
         if (!jsonMatch) {
             throw new Error("No JSON found in AI response");
@@ -74,7 +74,7 @@ async function analyzeImage(imageUrl) {
         return result.response.text().trim();
     } catch (error) {
         console.error("AI Vision Error:", error.message);
-        return null; 
+        return null;
     }
 }
 
