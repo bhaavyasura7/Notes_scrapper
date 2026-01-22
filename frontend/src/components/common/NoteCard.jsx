@@ -30,7 +30,7 @@ export default function NoteCard({ note, onClick, onFavorite }) {
                 minHeight: '260px',
                 position: 'relative',
                 transition: 'all 0.2s ease',
-                backgroundColor: 'white'
+                backgroundColor: 'var(--bg-card)'
             }}
             onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-4px)'}
             onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}
@@ -38,7 +38,7 @@ export default function NoteCard({ note, onClick, onFavorite }) {
             {/* Header */}
             <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
-                    <h3 style={{ fontSize: '18px', fontWeight: 700, lineHeight: 1.4, maxWidth: '85%', color: '#111827' }}>
+                    <h3 style={{ fontSize: '18px', fontWeight: 700, lineHeight: 1.4, maxWidth: '85%', color: 'var(--text-primary)' }}>
                         {note.title || note.aiTitle || "Untitled Note"}
                     </h3>
                     <div style={{ display: 'flex', gap: '8px' }}>
@@ -61,11 +61,11 @@ export default function NoteCard({ note, onClick, onFavorite }) {
                                 borderRadius: '50%',
                                 transition: 'background-color 0.2s'
                             }}
-                            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#F3F4F6'}
+                            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--bg-input)'}
                             onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
                             title={note.favorite ? "Remove from Favorites" : "Add to Favorites"}
                         >
-                            <Star size={18} color={note.favorite ? "#F59E0B" : "#D1D5DB"} fill={note.favorite ? "#F59E0B" : "none"} />
+                            <Star size={18} color={note.favorite ? "var(--status-favorite)" : "var(--text-muted)"} fill={note.favorite ? "var(--status-favorite)" : "none"} />
                         </button>
                     </div>
                 </div>
@@ -73,8 +73,8 @@ export default function NoteCard({ note, onClick, onFavorite }) {
                 {/* Tags & Link */}
                 <div style={{ display: 'flex', gap: '8px', marginBottom: '16px', flexWrap: 'wrap', alignItems: 'center' }}>
                     <span style={{
-                        backgroundColor: '#F3F4F6',
-                        color: '#4B5563',
+                        backgroundColor: 'var(--bg-input)',
+                        color: 'var(--text-secondary)',
                         borderRadius: '6px',
                         padding: '4px 8px',
                         fontSize: '11px',
@@ -83,6 +83,7 @@ export default function NoteCard({ note, onClick, onFavorite }) {
                         letterSpacing: '0.05em'
                     }}>
                         {note.category || 'Personal'}
+                        {note.subCategory && <span style={{ opacity: 0.7 }}> / {note.subCategory}</span>}
                     </span>
 
                     {note.sourceUrl && (
@@ -90,8 +91,8 @@ export default function NoteCard({ note, onClick, onFavorite }) {
                             display: 'flex',
                             alignItems: 'center',
                             gap: '4px',
-                            color: '#2563EB',
-                            backgroundColor: '#EFF6FF',
+                            color: 'var(--accent-blue)',
+                            backgroundColor: 'var(--bg-accent-blue-dim)',
                             padding: '4px 8px',
                             borderRadius: '6px',
                             fontSize: '11px',
@@ -106,7 +107,7 @@ export default function NoteCard({ note, onClick, onFavorite }) {
                 {/* Preview */}
                 <p style={{
                     fontSize: '14px',
-                    color: '#6B7280',
+                    color: 'var(--text-secondary)',
                     lineHeight: '1.6',
                     display: '-webkit-box',
                     WebkitLineClamp: 3,
@@ -126,8 +127,8 @@ export default function NoteCard({ note, onClick, onFavorite }) {
                 gap: '6px',
                 marginTop: 'auto',
                 paddingTop: '16px',
-                borderTop: '1px solid #F3F4F6',
-                color: '#9CA3AF',
+                borderTop: '1px solid var(--border-default)',
+                color: 'var(--text-muted)',
                 fontSize: '12px',
                 fontWeight: 500
             }}>

@@ -15,22 +15,26 @@ export default function Sidebar({ activeTab, onTabChange, searchQuery, setSearch
             padding: '24px',
             display: 'flex',
             flexDirection: 'column',
-            height: 'calc(100vh - 32px)', // Full viewport height minus top/bottom margins
+            height: 'calc(100vh - 48px)', // Full viewport height minus top/bottom margins
             position: 'sticky',
-            top: '16px', // Floating offset from top
-            marginLeft: '16px', // Offset from left edge
-            marginTop: '16px',
-            marginBottom: '16px',
+            top: '24px', // Floating offset from top
+            marginLeft: '24px', // Offset from left edge
+            marginRight: '0px',
+            marginTop: '24px',
+            marginBottom: '24px',
             borderRadius: '24px', // Rounded corners
-            boxShadow: '0 4px 20px rgba(0,0,0,0.05)' // Soft shadow for depth
+            border: '1px solid var(--border-default)', // Definition
+            boxShadow: '0 8px 32px rgba(0,0,0,0.04)', // Stronger shadow for floating effect
+            color: 'var(--text-primary)',
+            overflow: 'hidden' // Ensure content doesn't spill out of rounded corners
         }}>
             {/* Logo */}
             <div style={{ marginBottom: '40px', paddingLeft: '8px' }}>
-                <h1 style={{ fontSize: '24px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <h1 style={{ fontSize: '24px', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-primary)' }}>
                     <span style={{ fontSize: '28px', lineHeight: 1 }}>✒️</span>
                     FloatNote
                 </h1>
-                <p style={{ fontSize: '12px', color: '#4B5563', paddingLeft: '38px', marginTop: '-4px' }}>
+                <p style={{ fontSize: '12px', color: 'var(--text-secondary)', paddingLeft: '38px', marginTop: '-4px' }}>
                     Your Digital Notebook
                 </p>
             </div>
@@ -38,7 +42,7 @@ export default function Sidebar({ activeTab, onTabChange, searchQuery, setSearch
             {/* Search Bar */}
             <div style={{ marginBottom: '40px' }}>
                 <div style={{ position: 'relative' }}>
-                    <Search size={18} style={{ position: 'absolute', left: '12px', top: '12px', color: '#9CA3AF' }} />
+                    <Search size={18} style={{ position: 'absolute', left: '12px', top: '12px', color: 'var(--text-muted)' }} />
                     <input
                         type="text"
                         className="input-modern"
@@ -46,7 +50,8 @@ export default function Sidebar({ activeTab, onTabChange, searchQuery, setSearch
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         style={{
-                            backgroundColor: 'rgba(255,255,255,0.4)',
+                            backgroundColor: 'var(--bg-input)',
+                            color: 'var(--text-primary)',
                             border: 'none',
                             borderRadius: '12px',
                             paddingLeft: '40px'
@@ -76,7 +81,7 @@ export default function Sidebar({ activeTab, onTabChange, searchQuery, setSearch
                                 borderRadius: '12px',
                                 fontSize: '16px',
                                 fontWeight: isActive ? 600 : 500,
-                                color: isActive ? '#000' : '#4B5563',
+                                color: isActive ? 'var(--color-primary)' : 'var(--text-secondary)',
                                 textAlign: 'left',
                                 position: 'relative'
                             }}
@@ -85,11 +90,12 @@ export default function Sidebar({ activeTab, onTabChange, searchQuery, setSearch
                             <span style={{ flex: 1 }}>{item.label}</span>
                             {item.badge && (
                                 <span style={{
-                                    backgroundColor: 'rgba(255,255,255,0.5)',
+                                    backgroundColor: 'var(--bg-app)',
                                     padding: '2px 8px',
                                     borderRadius: '12px',
                                     fontSize: '12px',
-                                    fontWeight: 600
+                                    fontWeight: 600,
+                                    color: 'var(--text-secondary)'
                                 }}>
                                     {item.badge}
                                 </span>
@@ -114,7 +120,7 @@ export default function Sidebar({ activeTab, onTabChange, searchQuery, setSearch
                         borderRadius: '12px',
                         fontSize: '16px',
                         fontWeight: 500,
-                        color: '#4B5563',
+                        color: activeTab === 'settings' ? 'var(--color-primary)' : 'var(--text-secondary)',
                         width: '100%',
                         textAlign: 'left'
                     }}

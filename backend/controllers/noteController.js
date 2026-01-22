@@ -5,8 +5,8 @@ const { extractKeyPoints } = require("../utils/textRank");
 
 exports.scrapeAndSave = async (req, res) => {
   try {
-    const { url, title, category } = req.body;
-    console.log("Input received:", { url, title, category }); // DEBUG LOG
+    const { url, title, category, subCategory } = req.body;
+    console.log("Input received:", { url, title, category, subCategory }); // DEBUG LOG
 
     if (!url) {
       return res.status(400).json({ error: "URL is required" });
@@ -17,6 +17,7 @@ exports.scrapeAndSave = async (req, res) => {
       sourceUrl: url,
       title: title || "New Note",
       category: category || "General",
+      subCategory: subCategory || "",
       status: "pending"
     });
 

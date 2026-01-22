@@ -51,21 +51,52 @@ exports.createCategory = async (req, res) => {
     }
 };
 
+const Note = require('../models/note');
+
 exports.updateCategory = async (req, res) => {
     try {
         const { name, subCategories } = req.body;
+        const categoryId = req.params.id;
+
+        const currentCategory = await Category.findById(categoryId);
+        if (!currentCategory) return res.status(404).json({ error: "Category not found" });
+
+        // Handle Sub-category deletion
+        if (subCategories) {
+            // Find sub-categories that are present in DB but missing in the update payload
+            const newSubCatNames = subCategories.map(s => s.name);
+            const deletedSubCats = currentCategory.subCategories.filter(
+                oldSub => !newSubCatNames.includes(oldSub.name)
+            );
+
+            if (deletedSubCats.length > 0) {
+                const deletedNames = deletedSubCats.map(s => s.name);
+                console.log(`Cascading deletion for sub-categories: ${deletedNames.join(', ')} in category: ${currentCategory.name}`);
+
+                // Delete notes associated with these sub-categories
+                await Note.deleteMany({
+                    category: currentCategory.name,
+                    subCategory: { $in: deletedNames }
+                });
+            }
+        }
+
         const updateData = {};
-        if (name) updateData.name = name;
+        if (name) {
+            // If category name changes, we should ideally update notes too, but user didn't ask for that specifically yet. 
+            // Assuming rename is just rename, but let's stick to the deletion request.
+            updateData.name = name;
+        }
         if (subCategories) updateData.subCategories = subCategories;
 
-        const category = await Category.findByIdAndUpdate(
-            req.params.id,
+        const updatedCategory = await Category.findByIdAndUpdate(
+            categoryId,
             updateData,
             { new: true }
         );
-        if (!category) return res.status(404).json({ error: "Category not found" });
-        res.json(category);
+        res.json(updatedCategory);
     } catch (error) {
+        console.error(error);
         res.status(500).json({ error: error.message });
     }
 };
@@ -75,11 +106,12 @@ exports.deleteCategory = async (req, res) => {
         const category = await Category.findById(req.params.id);
         if (!category) return res.status(404).json({ error: "Category not found" });
 
-        // Optional: Prevent deleting default categories if desired, but user didn't specify.
-        // if (category.isDefault) return res.status(400).json({ error: "Cannot delete default category" });
+        // Cascade delete all notes in this category
+        console.log(`Cascading deletion for category: ${category.name}`);
+        await Note.deleteMany({ category: category.name });
 
         await Category.findByIdAndDelete(req.params.id);
-        res.json({ message: "Category deleted" });
+        res.json({ message: "Category and associated notes deleted" });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }

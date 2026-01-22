@@ -31,16 +31,19 @@ async function generateWithRetry(callGen, retries = 3) {
     }
 }
 
-function getFallbackData(reason = "Error") {
+function getFallbackData(text, reason = "Error") {
+    // Fallback: Use the first 300 characters of the raw text as the summary
+    const cleanText = text ? text.replace(/\s+/g, ' ').trim().slice(0, 300) + '...' : `Content unavailable (${reason})`;
+
     return {
-        summary: `Analysis unavailable (${reason})`,
-        keyPoints: ["Could not generate insights due to service limits or errors."],
-        category: "Uncategorized"
+        summary: cleanText,
+        keyPoints: ["AI analysis unavailable - showing raw content preview."],
+        category: "General"
     };
 }
 
 async function analyzeText(text) {
-    if (!process.env.GEMINI_API_KEY) return getFallbackData("Missing Key");
+    if (!process.env.GEMINI_API_KEY) return getFallbackData(text, "Missing Key");
 
     try {
         const prompt = `
@@ -58,7 +61,7 @@ async function analyzeText(text) {
         return JSON.parse(jsonMatch[0]);
     } catch (error) {
         console.error("AI Error:", error.message);
-        return getFallbackData();
+        return getFallbackData(text, error.message);
     }
 }
 

@@ -19,9 +19,16 @@
   --text-inverse: #FFFFFF;
 
   /* Accents */
-  --accent-blue: #A5F3FC;
+  --accent-blue: #0284C7;
+  /* Darker blue for text readability in light mode */
+  --bg-accent-blue-dim: rgba(2, 132, 199, 0.1);
   --accent-pink: #FECACA;
   --accent-yellow: #FEF08A;
+
+  /* Dashboard Cards */
+  --card-blue: #A5F3FC;
+  --card-pink: #FECACA;
+  --card-yellow: #FEF08A;
 
   /* Functional */
   --border-default: #E5E7EB;
@@ -41,6 +48,51 @@
   --radius: 16px;
   /* Softer, rounder feel */
   --font-sans: 'Inter', sans-serif;
+}
+
+.dark {
+  /* Brand -- Keeping Primary same for now as requested or adjusting slightly for contrast if needed */
+  /* User requested specific: */
+  --color-primary: #FF9F66;
+  --color-primary-hover: #FFB089;
+  --color-primary-active: #FB923C;
+
+  /* Background Colors */
+  --bg-app: #0F172A;
+  --bg-sidebar: #111827;
+  --bg-card: #1E293B;
+  --bg-input: #1F2937;
+
+  /* Text Colors */
+  --text-primary: #F9FAFB;
+  --text-secondary: #D1D5DB;
+  --text-muted: #9CA3AF;
+  --text-inverse: #020617;
+
+  /* Functional */
+  --border-default: #334155;
+  --status-favorite: #FB7185;
+
+  /* Accents - using secondary colors from request */
+  --accent-blue: #38BDF8;
+  /* Lighter cyan for dark mode text */
+  --bg-accent-blue-dim: rgba(56, 189, 248, 0.1);
+  --accent-pink: #FB7185;
+  --accent-yellow: #FACC15;
+
+  /* Dashboard Cards */
+  --card-blue: rgba(56, 189, 248, 0.15);
+  --card-pink: rgba(251, 113, 133, 0.15);
+  --card-yellow: rgba(250, 204, 21, 0.15);
+
+  /* Component Mappings */
+  --background: var(--bg-app);
+  --foreground: var(--text-primary);
+  --primary: var(--color-primary);
+  --card: var(--bg-card);
+  --muted: var(--bg-input);
+  --muted-foreground: var(--text-muted);
+  --border: var(--border-default);
 }
 
 /* Reset & Base */
@@ -108,7 +160,7 @@ button {
   background-color: var(--bg-card);
   border-radius: 24px;
   padding: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--border-default);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
